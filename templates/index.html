@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starter Site Templates — Shaw Creative Works</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #010A1B;
+    --bg-raised: #0B1428;
+    --line: #1E2C48;
+    --text: #E7ECFA;
+    --text-soft: #93A0C2;
+    --text-faint: #5C6788;
+    --pink: #FF3D9A;
+    --violet: #9B5DE5;
+    --blue: #3A6FF7;
+    --grad: linear-gradient(100deg, var(--pink), var(--violet) 55%, var(--blue));
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:"Rajdhani",ui-sans-serif,sans-serif; font-size:17px; line-height:1.6; padding-inline:clamp(18px,5vw,56px); }
+  h1,h2,h3{ font-family:"Orbitron",ui-sans-serif,sans-serif; font-weight:800; margin:0; text-wrap:balance; }
+  a{ color:var(--violet); }
+  img,svg{ max-width:100%; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
+
+  header{ max-width:1160px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:24px; border-bottom:1px solid var(--line); }
+  .logo{ font-family:"Orbitron",sans-serif; font-weight:800; font-size:1.05rem; letter-spacing:0.03em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; text-decoration:none; }
+  .tag{ color:var(--text-faint); font-size:0.85rem; font-weight:600; }
+
+  .hero{ max-width:900px; margin:clamp(48px,8vw,80px) auto clamp(40px,6vw,56px); text-align:center; }
+  .kicker{ font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--violet); font-size:0.8rem; margin-bottom:16px; }
+  .hero h1{ font-size:clamp(2rem,4.2vw,2.9rem); line-height:1.15; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p{ color:var(--text-soft); margin-top:20px; font-size:1.12rem; max-width:56ch; margin-inline:auto; }
+
+  .grid{ max-width:1160px; margin:0 auto clamp(56px,8vw,88px); display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  @media (max-width:1080px){ .grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .grid{ grid-template-columns:1fr; } }
+
+  .card{ background:var(--bg-raised); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:var(--text); transition:border-color .15s, transform .15s; }
+  .card:hover{ border-color:var(--violet); transform:translateY(-3px); }
+  .swatch{ height:150px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .swatch .mock{ width:82%; height:70%; border-radius:8px; display:flex; flex-direction:column; gap:6px; padding:10px; }
+  .swatch .mock .bar{ height:6px; border-radius:3px; }
+  .swatch .mock .bar.w40{ width:40%; }
+  .swatch .mock .bar.w70{ width:70%; }
+  .swatch .mock .bar.w55{ width:55%; }
+
+  .s1{ background:#191B1E; } .s1 .mock{ background:#222528; } .s1 .bar{ background:#FF5A1F; } .s1 .bar.b2{ background:#C9C5BC; }
+  .s2{ background:#F6F2E8; } .s2 .mock{ background:#FCFAF4; border:1px solid #E1DAC7; } .s2 .bar{ background:#3F5D3A; } .s2 .bar.b2{ background:#B08B4F; }
+  .s3{ background:#F4F9FC; } .s3 .mock{ background:#FFFFFF; border:1px solid #DCEAF2; } .s3 .bar{ background:#2B9BE0; } .s3 .bar.b2{ background:#FFC531; }
+  .s4{ background:#E3F5F1; } .s4 .mock{ background:#FAFDFC; border:1px solid #DCEAE6; } .s4 .bar{ background:#0F9D8B; } .s4 .bar.b2{ background:#FF7A59; }
+
+  .card-body{ padding:22px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-eyebrow{ font-size:0.76rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint); }
+  .card h2{ font-family:"Orbitron",sans-serif; font-size:1.08rem; font-weight:700; letter-spacing:0.01em; }
+  .card p{ margin:0; color:var(--text-soft); font-size:0.92rem; line-height:1.55; }
+  .card .meta{ margin-top:auto; padding-top:14px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; }
+  .card .fonts{ color:var(--text-faint); }
+  .card .view{ color:var(--violet); font-weight:700; }
+  .card:hover .view{ color:var(--pink); }
+
+  .panel{ max-width:900px; margin:0 auto clamp(56px,8vw,80px); background:var(--bg-raised); border:1px solid var(--line); border-radius:16px; padding:clamp(28px,5vw,40px); }
+  .panel h2{ font-size:1.3rem; }
+  .panel ol{ color:var(--text-soft); margin:16px 0 0; padding-left:22px; display:flex; flex-direction:column; gap:10px; }
+  .panel ol li::marker{ color:var(--violet); font-weight:700; }
+
+  footer{ max-width:1160px; margin-inline:auto; border-top:1px solid var(--line); padding-block:26px; margin-top:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--text-faint); font-size:0.85rem; }
+  footer a{ color:var(--text-faint); text-decoration:none; }
+  .scw-backbar{ max-width:1160px; margin-inline:auto; padding-block:14px 0; }
+  .scw-backbar a{ color:var(--text-faint); font-weight:600; font-size:0.85rem; text-decoration:none; }
+  .scw-backbar a:hover{ color:var(--violet); }
+</style>
+</head>
+<body>
+
+
+<div class="scw-backbar"><a href='/#templates'>&larr; Back to Shaw Creative Works</a></div>
+<header>
+  <span class="logo">SHAW CREATIVE WORKS</span>
+  <span class="tag">Starter Site Templates</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker">Starter Site Tier</div>
+    <h1>Pick a starting point, we'll make it yours.</h1>
+    <p>Each template below is a complete 1–3 page starter site — built for local trades and contractor businesses. Pick the look that fits your trade, and we customize the copy, photos, and colors around your business.</p>
+  </section>
+
+  <section class="grid">
+    <a class='card' href='/templates/rugged-modern'>
+      <div class="swatch s1"><div class="mock"><div class="bar w40" style="background:#F3F1EC;"></div><div class="bar w70"></div><div class="bar w55 b2"></div></div></div>
+      <div class="card-body">
+        <div class="card-eyebrow">General Contractor / Builder</div>
+        <h2>Rugged Modern</h2>
+        <p>Charcoal &amp; safety-orange palette, bold industrial type. Built for additions, remodels, decks &amp; new construction.</p>
+        <div class="meta"><span class="fonts">Archivo Black + Barlow</span><span class="view">View template →</span></div>
+      </div>
+    </a>
+
+    <a class='card' href='/templates/clean-craftsman'>
+      <div class="swatch s2"><div class="mock"><div class="bar w40" style="background:#2B2E26;"></div><div class="bar w70"></div><div class="bar w55 b2"></div></div></div>
+      <div class="card-body">
+        <div class="card-eyebrow">Landscaping / Outdoor Living</div>
+        <h2>Clean Craftsman</h2>
+        <p>Cream &amp; forest-green palette, warm serif type. Built for lawn care, garden design &amp; outdoor living businesses.</p>
+        <div class="meta"><span class="fonts">Lora + Karla</span><span class="view">View template →</span></div>
+      </div>
+    </a>
+
+    <a class='card' href='/templates/bright-approachable'>
+      <div class="swatch s3"><div class="mock"><div class="bar w40" style="background:#1C2B36;"></div><div class="bar w70"></div><div class="bar w55 b2"></div></div></div>
+      <div class="card-body">
+        <div class="card-eyebrow">Plumbing / HVAC / Electrical</div>
+        <h2>Bright &amp; Approachable</h2>
+        <p>White, sky-blue &amp; yellow palette, friendly rounded type. Built for home service calls &amp; same-day bookings.</p>
+        <div class="meta"><span class="fonts">Fredoka + Mulish</span><span class="view">View template →</span></div>
+      </div>
+    </a>
+
+    <a class='card' href='/templates/fresh-start'>
+      <div class="swatch s4"><div class="mock"><div class="bar w40" style="background:#1B2E2B;"></div><div class="bar w70"></div><div class="bar w55 b2"></div></div></div>
+      <div class="card-body">
+        <div class="card-eyebrow">Cleaning Services</div>
+        <h2>Fresh Start</h2>
+        <p>Mint &amp; teal palette, fresh minimal type. Built for residential, deep-clean &amp; commercial cleaning businesses.</p>
+        <div class="meta"><span class="fonts">Manrope + Work Sans</span><span class="view">View template →</span></div>
+      </div>
+    </a>
+  </section>
+
+  <section class="panel">
+    <h2>How this works</h2>
+    <ol>
+      <li>Pick the template that's closest to your trade — every one covers Hero, Services, About, and Contact.</li>
+      <li>Send over your business name, logo (if you have one), service area, and a few photos.</li>
+      <li>We swap in your content, tune the colors if needed, and get you a live link to review.</li>
+      <li>Once you approve, we connect your domain and it's live.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Shaw Creative Works</span>
+  <span><a href="mailto:shawcreativeworks@gmail.com">shawcreativeworks@gmail.com</a></span>
+</footer>
+
+</body>
+</html>

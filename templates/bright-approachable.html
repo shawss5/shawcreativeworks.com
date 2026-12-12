@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- SHAW CREATIVE WORKS — STARTER SITE TEMPLATE: "Bright & Approachable" (Home Services: Plumbing/HVAC/Electrical)
+     To customize for a client: replace every [bracketed] placeholder, swap the phone/email/area,
+     and drop in real project photos where the placeholder panels are marked. -->
+<title>[Business Name] — Home Services</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mulish:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --white: #FFFFFF;
+    --cloud: #F4F9FC;
+    --ink: #1C2B36;
+    --ink-soft: #52677A;
+    --ink-faint: #8DA0AF;
+    --line: #DCEAF2;
+    --sky: #2B9BE0;
+    --sky-dark: #1B7DBD;
+    --sky-tint: #E7F4FC;
+    --yellow: #FFC531;
+    --yellow-dark: #E0A400;
+    --green: #2FB380;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--white); color:var(--ink); font-family:"Mulish",ui-sans-serif,sans-serif; font-size:17px; line-height:1.6; padding-inline:clamp(18px,5vw,56px); }
+  h1,h2,h3{ font-family:"Fredoka",ui-sans-serif,sans-serif; font-weight:600; color:var(--ink); margin:0; text-wrap:balance; }
+  a{ color:var(--sky-dark); }
+  img,svg{ max-width:100%; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
+
+  header{ max-width:1160px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:22px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:"Fredoka",sans-serif; font-weight:700; font-size:1.3rem; color:var(--ink); text-decoration:none; }
+  .logo .dot{ width:14px; height:14px; border-radius:50%; background:var(--yellow); flex:none; }
+  nav{ display:flex; gap:30px; }
+  nav a{ color:var(--ink-soft); text-decoration:none; font-weight:700; font-size:0.95rem; }
+  nav a:hover{ color:var(--sky-dark); }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:13px 24px; text-decoration:none; font-weight:700; font-size:0.94rem; border-radius:999px; }
+  .btn-primary{ background:var(--sky); color:var(--white); box-shadow:0 8px 20px -8px rgba(43,155,224,0.55); }
+  .btn-primary:hover{ background:var(--sky-dark); }
+  .btn-call{ background:var(--yellow); color:var(--ink); }
+  .btn-call:hover{ background:var(--yellow-dark); }
+  .btn-ghost{ border:2px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--sky); color:var(--sky-dark); }
+  @media (max-width:760px){ nav{ display:none; } }
+  .scw-backbar{ max-width:1160px; margin-inline:auto; padding-block:14px 0; }
+  .scw-backbar a{ color:var(--ink-soft); font-weight:700; font-size:0.85rem; text-decoration:none; }
+  .scw-backbar a:hover{ color:var(--sky-dark); }
+
+  .hero{ max-width:1160px; margin-inline:auto; padding-block:clamp(48px,8vw,88px) clamp(48px,7vw,72px); display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(28px,5vw,60px); align-items:center; }
+  .badge{ display:inline-flex; align-items:center; gap:8px; background:var(--sky-tint); color:var(--sky-dark); font-weight:700; font-size:0.82rem; padding:8px 16px; border-radius:999px; margin-bottom:18px; }
+  .badge::before{ content:"●"; color:var(--green); font-size:0.6rem; }
+  .hero h1{ font-size:clamp(2.3rem,4.6vw,3.5rem); line-height:1.08; }
+  .hero p{ color:var(--ink-soft); max-width:46ch; margin-top:20px; font-size:1.12rem; }
+  .ctas{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .hero-photo{ aspect-ratio:4/5; background:var(--sky-tint); border:1px solid var(--line); border-radius:28px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .hero-photo span{ color:var(--sky-dark); font-size:0.85rem; text-align:center; padding:20px; font-weight:600; }
+  .hero-photo::after{ content:""; position:absolute; width:120px; height:120px; background:var(--yellow); opacity:0.35; border-radius:50%; bottom:-40px; right:-40px; }
+  @media (max-width:860px){ .hero{ grid-template-columns:1fr; } .hero-photo{ order:-1; max-width:340px; margin-inline:auto; aspect-ratio:16/11; } }
+
+  .strip{ max-width:1160px; margin-inline:auto; padding-block:20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:20px 36px; justify-content:space-between; align-items:center; }
+  .strip .item{ display:flex; align-items:center; gap:10px; color:var(--ink-soft); font-weight:700; font-size:0.92rem; }
+  .strip .item svg{ width:20px; height:20px; color:var(--sky); flex:none; }
+
+  .panel{ max-width:1160px; margin-inline:auto; padding-block:clamp(52px,7vw,80px); }
+  .panel-head{ max-width:60ch; margin-bottom:clamp(30px,4vw,44px); text-align:center; margin-inline:auto; }
+  .panel-head .kicker{ font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--sky-dark); font-size:0.78rem; margin-bottom:10px; }
+  .panel-head h2{ font-size:clamp(1.8rem,2.8vw,2.3rem); }
+  .panel-head p{ color:var(--ink-soft); margin-top:14px; }
+  .panel.alt{ background:var(--cloud); border-radius:32px; }
+
+  .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .service{ background:var(--white); border:1px solid var(--line); border-radius:20px; padding:30px 26px; display:flex; flex-direction:column; gap:14px; }
+  .service .icon{ width:52px; height:52px; border-radius:16px; background:var(--sky-tint); display:flex; align-items:center; justify-content:center; }
+  .service .icon svg{ width:26px; height:26px; color:var(--sky-dark); }
+  .service h3{ font-size:1.2rem; }
+  .service p{ margin:0; color:var(--ink-soft); font-size:0.96rem; }
+  @media (max-width:900px){ .services{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .services{ grid-template-columns:1fr; } }
+
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,56px); align-items:center; padding-inline:clamp(24px,5vw,56px); }
+  .about-photo{ aspect-ratio:4/3; background:var(--white); border:1px solid var(--line); border-radius:24px; display:flex; align-items:center; justify-content:center; }
+  .about-photo span{ color:var(--ink-faint); font-size:0.85rem; text-align:center; padding:20px; }
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
+  .stat{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:16px; text-align:center; }
+  .stat b{ display:block; font-family:"Fredoka",sans-serif; font-size:1.6rem; color:var(--sky-dark); }
+  .stat span{ font-size:0.78rem; color:var(--ink-soft); font-weight:700; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; padding-inline:20px; } .about-photo{ order:-1; } }
+
+  .quote{ max-width:820px; margin-inline:auto; text-align:center; padding-block:clamp(48px,7vw,72px); }
+  .quote blockquote{ font-family:"Fredoka",sans-serif; font-size:clamp(1.3rem,2.6vw,1.7rem); color:var(--ink); margin:0; line-height:1.4; }
+  .quote cite{ display:block; margin-top:18px; color:var(--ink-soft); font-style:normal; font-weight:700; font-size:0.92rem; }
+  .quote cite::before{ content:"— "; }
+
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,5vw,56px); }
+  form{ display:flex; flex-direction:column; gap:16px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  label{ font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-faint); }
+  input,textarea{ font-family:"Mulish",sans-serif; font-size:1rem; color:var(--ink); background:var(--cloud); border:1px solid var(--line); border-radius:12px; padding:13px 15px; width:100%; }
+  textarea{ min-height:100px; resize:vertical; }
+  .contact-info{ background:var(--sky); color:var(--white); border-radius:24px; padding:30px; display:flex; flex-direction:column; gap:20px; }
+  .contact-info .row dt{ font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.8; margin-bottom:4px; font-weight:700; }
+  .contact-info .row dd{ margin:0; font-size:1.15rem; font-weight:700; }
+  .contact-info a{ color:var(--white); }
+  .contact-info .row + .row{ border-top:1px solid rgba(255,255,255,0.25); padding-top:18px; margin-top:-2px; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  footer{ max-width:1160px; margin-inline:auto; border-top:1px solid var(--line); padding-block:26px; margin-top:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--ink-faint); font-size:0.85rem; }
+  footer a{ color:var(--ink-faint); text-decoration:none; }
+</style>
+</head>
+<body>
+
+
+<div class="scw-backbar"><a href='/templates/'>&larr; Back to Templates</a></div>
+<header>
+  <a class="logo" href="#top"><span class="dot"></span>[Business Name]</a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-call" href="tel:+15550000000">📞 (555) 000-0000</a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <div class="badge">Available for same-day service</div>
+      <h1>Fast, friendly help when something breaks.</h1>
+      <p>[Business Name] handles plumbing, heating, and electrical work for homes across [Service Area] — upfront pricing, licensed techs, and no surprises on the bill.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact">Book a Visit</a>
+        <a class="btn btn-ghost" href="tel:+15550000000">Call Now</a>
+      </div>
+    </div>
+    <div class="hero-photo"><span>[ Photo: tech at work, van, or team ]</span></div>
+  </section>
+
+  <section class="strip">
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7Z"/></svg> Licensed &amp; Insured</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Same-Day Service</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Upfront, Flat-Rate Pricing</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> 100% Satisfaction Guarantee</div>
+  </section>
+
+  <section class="panel" id="services">
+    <div class="panel-head">
+      <div class="kicker">Services</div>
+      <h2>What we fix</h2>
+      <p>Swap these three for your actual service list.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-4 4-6 7-6 10a6 6 0 0 0 12 0c0-3-2-6-6-10Z"/></svg></div>
+        <h3>Plumbing</h3>
+        <p>Leaks, clogs, water heaters, and repipes handled the same day.</p>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div>
+        <h3>Heating &amp; Cooling</h3>
+        <p>Furnace and AC tune-ups, repairs, and full system replacements.</p>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+        <h3>Electrical</h3>
+        <p>Panel upgrades, outlets, lighting, and troubleshooting done right.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel alt" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="kicker">Why [Business Name]</div>
+        <h2>Techs you can actually trust in your house.</h2>
+        <p style="color:var(--ink-soft); margin-top:16px;">[A sentence or two on how long you've been doing this, your team, and what makes a call with you low-stress.]</p>
+        <div class="stats">
+          <div class="stat"><b>[XX]</b><span>Years in Service</span></div>
+          <div class="stat"><b>[X,XXX]+</b><span>Jobs Completed</span></div>
+          <div class="stat"><b>24/7</b><span>Emergency Line</span></div>
+        </div>
+      </div>
+      <div class="about-photo"><span>[ Photo: tech smiling with customer or truck ]</span></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote>"[Drop in a short, specific quote from a happy customer here — one or two sentences is plenty.]"</blockquote>
+    <cite>[Customer Name], [Neighborhood/City]</cite>
+  </section>
+
+  <section class="panel alt" id="contact">
+    <div class="panel-head">
+      <div class="kicker">Get In Touch</div>
+      <h2>Book a service call</h2>
+      <p>We typically respond within [X] hours.</p>
+    </div>
+    <div class="contact-grid" style="padding-inline:clamp(24px,5vw,56px);">
+      <form action="mailto:you@example.com" method="POST" enctype="text/plain">
+        <div class="field"><label for="name">Name</label><input id="name" required></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" required></div>
+        <div class="field"><label for="issue">What's going on?</label><input id="issue" placeholder="e.g. No hot water, AC not cooling"></div>
+        <div class="field"><label for="details">Details</label><textarea id="details" placeholder="Anything else we should know before we call?"></textarea></div>
+        <div><a class="btn btn-primary" style="cursor:pointer;" onclick="this.closest('form').requestSubmit()">Request Service</a></div>
+      </form>
+      <div class="contact-info">
+        <div class="row"><dt>Phone</dt><dd><a href="tel:+15550000000">(555) 000-0000</a></dd></div>
+        <div class="row"><dt>Email</dt><dd><a href="mailto:you@example.com">you@example.com</a></dd></div>
+        <div class="row"><dt>Service Area</dt><dd>[City / County / Radius]</dd></div>
+        <div class="row"><dt>Hours</dt><dd>24/7 Emergency · Mon–Sat 7am–7pm Scheduled</dd></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 [Business Name]. Licensed &amp; Insured.</span>
+  <span><a href="#top">Back to top ↑</a></span>
+</footer>
+
+</body>
+</html>
